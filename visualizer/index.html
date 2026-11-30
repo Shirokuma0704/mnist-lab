@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MNIST 학습 흐름</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scenes.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>MNIST 학습 흐름</h1>
+      <p id="config" class="config">설정 불러오는 중…</p>
+    </div>
+    <div id="sync" class="sync">코드 확인 중…</div>
+  </header>
+
+  <main class="layout">
+    <nav class="steps" aria-label="단계 목록">
+      <ol id="stepList"></ol>
+    </nav>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div class="sh-left">
+          <span id="phaseTag" class="phase"></span>
+          <h2 id="stepTitle"></h2>
+        </div>
+        <div class="counter" id="counter"></div>
+      </div>
+
+      <p id="say" class="say" aria-live="polite"></p>
+
+      <div class="scene-wrap">
+        <div class="scene-tag"><span class="badge ex">예시 숫자</span> 손으로 고른 작은 값을 src 코드로 계산 · MNIST 아님 <span class="sep">|</span> <span class="badge real">MNIST 실측</span> 초록 상자만</div>
+        <div id="scene" class="scene"></div>
+      </div>
+
+      <div class="controls">
+        <button id="prev" type="button" title="이전 동작 (←)">◀ 이전</button>
+        <button id="play" type="button" title="재생/일시정지 (Space)">▶ 재생</button>
+        <button id="next" type="button" title="다음 동작 (→)">다음 ▶</button>
+        <button id="replay" type="button" title="이 단계를 처음부터 다시 재생">↺ 이 단계 다시</button>
+        <button id="restart" type="button" title="1단계부터 다시 재생">⏮ 처음부터</button>
+        <div id="beats" class="beats" aria-label="이 단계의 동작"></div>
+        <button id="motion" type="button" class="motion-btn" aria-pressed="true" title="움직이는 애니메이션 켜기/끄기">움직임 켜짐</button>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+
+      <details id="more" class="more">
+        <summary>자세히 보기 — 왜 필요한가 · 실제 shape · 호출 경로 · 전체 흐름</summary>
+        <p id="callPath" class="callpath"></p>
+        <div class="shapes" id="shapes"></div>
+        <p class="why"><b>이 단계가 왜 필요한가</b> <span id="why"></span></p>
+        <article class="card real">
+          <header><span class="badge real">MNIST 실측</span><span id="realSrc" class="src"></span></header>
+          <div id="realBody"></div>
+        </article>
+        <div class="diagram-wrap">
+          <svg id="diagram" viewBox="0 0 900 430" role="img" aria-label="전체 데이터 흐름 다이어그램"></svg>
+          <div class="legend">
+            <span><i class="sw fwd"></i>Forward (값)</span>
+            <span><i class="sw bwd"></i>Backward (gradient)</span>
+            <span><i class="sw upd"></i>Update</span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <aside class="code" aria-label="실제 코드">
+      <div class="code-head">
+        <span>저장소 코드 <small>src/ 현재 파일 · <b class="now-key">▌</b> 지금 실행 중인 줄</small></span>
+      </div>
+      <div id="codeBody"></div>
+    </aside>
+  </main>
+
+  <script src="scenes.js"></script>
+  <script src="steps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
