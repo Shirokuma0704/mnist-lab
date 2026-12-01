@@ -2,7 +2,7 @@
 
 # NumPy로 바닥부터 구현한 MNIST 2층 신경망
 
-**Krafton Jungle WEEK14 · Team <!-- 팀 번호 기입 -->** · [@Shirokuma0704](https://github.com/Shirokuma0704) · [@a01030704572-bit](https://github.com/a01030704572-bit) · [@pandora7733](https://github.com/pandora7733)
+**Krafton Jungle WEEK14 · Team 1** · [@Shirokuma0704](https://github.com/Shirokuma0704) · [@a01030704572-bit](https://github.com/a01030704572-bit) · [@pandora7733](https://github.com/pandora7733)
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-only-013243?logo=numpy&logoColor=white)
